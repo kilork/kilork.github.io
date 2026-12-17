@@ -176,9 +176,11 @@ static-files-axum = "0.8"
 </ul>
 
 <p>
-  The request-handling rules live in a versioned compatibility layer that serves
-  both the 0.2 and 0.3 resource shapes, which is why an integration can switch core
-  API lines with one feature flag instead of a fork.
+  The newer integrations share a versioned compatibility layer that serves both the
+  0.2 and 0.3 resource shapes. That is why switching core API lines is one feature
+  flag instead of a fork. The original Actix Web crate exposes the same explicit
+  <code>static-files-03</code> feature while keeping its existing implementation
+  and legacy default.
 </p>
 
 <h2>Try it</h2>

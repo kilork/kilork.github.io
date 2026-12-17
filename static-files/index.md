@@ -106,8 +106,9 @@ static-files-axum = "0.8"
   Adding support for a new incompatible core line is an additive operation: a new
   feature and implementation module. Changing the default or removing a line is a
   breaking crate version change, which is what the semver number is supposed to
-  mean. Each integration ships with tests and a runnable demo for both feature
-  lines, so supported combinations are exercised rather than assumed.
+  mean. Each integration builds and exercises its supported feature combinations,
+  and every repository includes a runnable demo, so supported pairings are
+  exercised rather than assumed.
 </p>
 
 <h2>Getting it</h2>
