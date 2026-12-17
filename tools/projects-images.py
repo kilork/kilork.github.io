@@ -144,6 +144,39 @@ def draw():
     b.append(text(885, 242, "change detection", 13, BLUE, anchor="middle"))
     write("static-files.svg", svg(1100, 300, "".join(b)))
 
+    # ---------------------------------------------------------------- static-files-frameworks
+    b = []
+    b.append(text(30, 42, "one generated resource map, nine framework services", 17, MUTED, family=SANS))
+    b.append(rect(30, 80, 240, 200))
+    b.append(text(50, 112, "generated.rs", 18, GREEN, "700", SANS))
+    b.append(text(50, 146, "index.html", 15, MUTED))
+    b.append(text(50, 170, "app.js", 15, MUTED))
+    b.append(text(50, 194, "styles.css", 15, MUTED))
+    b.append(text(50, 232, "bytes + mime + mtime", 14, BLUE))
+    b.append(arrow(270, 180, 370, 180, label="include!"))
+    b.append(rect(380, 80, 240, 200))
+    b.append(text(400, 112, "ResourceFiles", 18, BLUE, "700", SANS))
+    b.append(text(400, 146, "new(\"/\", generate())", 15, TEXT))
+    b.append(text(400, 178, "from memory", 14, MUTED, family=SANS))
+    b.append(text(400, 202, "ETag · 304 / 412", 14, MUTED, family=SANS))
+    b.append(text(400, 226, "SPA fallback", 14, MUTED, family=SANS))
+    b.append(arrow(620, 180, 690, 180, label="serve"))
+    b.append(rect(700, 80, 370, 200))
+    b.append(text(720, 102, "framework integrations", 16, TEXT, "700", SANS))
+    for i, (name, ver) in enumerate((
+        ("Actix Web", "4.1"), ("Axum", "0.8"), ("Rocket", "0.5"),
+        ("Tide", "0.16"), ("Tower", "0.5"), ("Warp", "0.4"),
+        ("Poem", "3.1"), ("Salvo", "1.3"), ("Ntex", "4.13"),
+    )):
+        col = i % 3
+        row = i // 3
+        x = 720 + col * 115
+        y = 138 + row * 44
+        b.append(text(x, y, name, 14, TEXT))
+        b.append(text(x, y + 18, ver, 12, MUTED))
+    b.append(text(30, 330, "version lines track frameworks; static-files-03 is default, static-files-02 stays available", 15, MUTED, family=SANS))
+    write("static-files-frameworks.svg", svg(1100, 360, "".join(b)))
+
     # ---------------------------------------------------------------- actix-web-static-files
     b = []
     b.append(text(30, 42, "a request for a static asset, answered from memory", 17, MUTED, family=SANS))

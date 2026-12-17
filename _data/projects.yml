@@ -8,26 +8,29 @@
 
 - name: static-files
   group: Static assets and web
-  tagline: Bundle a directory of static files into your Rust binary.
+  tagline: Bundle a directory of static files into your Rust binary — and serve it from any major framework.
   benefit: >-
     Point <code>build.rs</code> at <code>static/</code> and the files become Rust
     data compiled into the executable: one binary to ship, no assets directory next
     to it, no path to configure in production. It can run your npm/yarn build on the
-    way, and it only re-bundles when the inputs actually changed.
-  audience: Rust services that ship a frontend.
+    way, only re-bundles when inputs actually changed, and integrations for Actix
+    Web, Axum, Rocket, Tide, Tower, Warp, Poem, Salvo and Ntex serve it from memory
+    with ETags, SPA fallback and explicit compatibility features.
+  audience: Rust services that ship a frontend, on any web framework.
   repo: https://github.com/static-files-rs/static-files
   crate: https://crates.io/crates/static-files
   page: /static-files/
-  install: cargo add static-files
+  install: cargo add static-files --build && cargo add static-files
 
 - name: actix-web-static-files
   group: Static assets and web
   tagline: Serve those embedded files from actix-web.
   benefit: >-
     One service, <code>ResourceFiles::new("/", generate())</code>, and every bundled
-    file is served from memory with the right content type — no filesystem lookup on
-    the request path. Routes that are not files fall back to <code>index.html</code>,
-    which is what Angular-style routers need.
+    file is served from memory with the right content type, ETags and conditional
+    requests — no filesystem lookup on the request path. Routes that are not files
+    can fall back to <code>index.html</code>, which is what Angular-style routers
+    need, and <code>static-files-03</code> opts into the 0.3 core API explicitly.
   audience: actix-web 4 services with a web UI.
   repo: https://github.com/kilork/actix-web-static-files
   crate: https://crates.io/crates/actix-web-static-files

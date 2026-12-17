@@ -21,13 +21,20 @@ title: "actix-web-static-files — serve embedded files from actix-web"
     <code>ResourceFiles::new("/", generate())</code> and the whole site is served.</li>
   <li><strong>Answers come from memory.</strong> No <code>open()</code>, no path
     traversal question, no missing-file case to handle.</li>
-  <li><strong>Single-page apps work.</strong> A path that is not a file falls back to
-    <code>index.html</code>, so an Angular-style router deep link opens instead of
-    404ing.</li>
+  <li><strong>Cache and method handling come with it.</strong> Responses carry an
+    ETag; <code>If-None-Match</code> gets <code>304</code>, a failing
+    <code>If-Match</code> gets <code>412</code>, and only GET and HEAD are allowed.</li>
+  <li><strong>Single-page apps work.</strong> Add
+    <code>.resolve_not_found_to_root()</code> and a path that is not a file falls
+    back to <code>index.html</code>, so an Angular-style router deep link opens
+    instead of 404ing.</li>
   <li><strong>The rest of actix-web is untouched.</strong> Your API routes keep their
     own scope; the static service only takes what is left.</li>
-  <li><strong>Custom npm toolchains.</strong> The underlying crate drives npm, yarn
-    or pnpm, so the frontend build is part of <code>cargo build</code>.</li>
+  <li><strong>Upgrades are explicit.</strong> <code>static-files-03</code> is the
+    0.3 API feature; the crate keeps <code>static-files-02</code> as its legacy
+    default so existing projects are not forced onto a new API. The
+    <a href="https://github.com/static-files-rs/static-files-actix-web">static-files-actix-web</a>
+    alias defaults to <code>static-files-03</code>.</li>
 </ul>
 
 <h2>Getting it</h2>
@@ -51,12 +58,21 @@ include!(concat!(env!("OUT_DIR"), "/generated.rs"));
 async fn main() -&gt; std::io::Result&lt;()&gt; {
     HttpServer::new(|| {
         let generated = generate();
-        App::new().service(ResourceFiles::new("/", generated))
+        App::new().service(
+            ResourceFiles::new("/", generated).resolve_not_found_to_root(),
+        )
     })
     .bind("127.0.0.1:8081")?
     .run()
     .await
 }</code></pre></figure>
+
+<p>
+  The underlying crate drives npm, yarn or pnpm through <code>NpmBuild</code>, so
+  the frontend build is part of <code>cargo build</code>. You can also
+  <code>cargo add static-files-actix-web</code> if you want the alias whose
+  default is the <code>static-files</code> 0.3 API.
+</p>
 
 <p>
   There are
@@ -71,7 +87,8 @@ async fn main() -&gt; std::io::Result&lt;()&gt; {
 <p>
   <a href="https://github.com/kilork/actix-web-static-files">source</a> &middot;
   <a href="https://crates.io/crates/actix-web-static-files">crate</a> &middot;
-  <a href="https://docs.rs/actix-web-static-files">docs</a>
+  <a href="https://docs.rs/actix-web-static-files">docs</a> &middot;
+  <a href="https://github.com/static-files-rs/static-files-actix-web">alias source</a>
 </p>
 
 <p class="links"><a href="/projects/">All projects</a></p>
